@@ -11,7 +11,7 @@ Run `npm run seed -w server` with MongoDB available. The seed includes synthetic
 - Additional fictional clinician accounts: `doctor.asr.03.demo@demo.local` through `doctor.asr.11.demo@demo.local`
 - ASHA worker sign-in requires MFA enrollment on first login; local development displays a short-lived demo TOTP code during setup.
 
-Legacy Employee records are retained in MongoDB but cannot sign in, refresh sessions, or access protected APIs; the seed no longer creates Employee accounts. For local development, `.env.example` uses `SMS_MODE=mock`; OTP requests return a development code for local testing only. Production requires `SMS_MODE=live` and the Twilio account SID, auth token, and sender number in `.env`, and does not provide a fallback code. Patient OTP sign-in is available at `/patient/login` for phone numbers linked to an active patient record.
+Legacy Employee records are retained in MongoDB but cannot sign in, refresh sessions, or access protected APIs; the seed no longer creates Employee accounts. For local development, `.env.example` uses `SMS_MODE=mock`; OTP requests return a development code for local testing only. Production requires `SMS_MODE=live` and the Twilio account SID, auth token, and sender number in `.env`; the production Compose stack requires and passes these settings to the API, which does not provide a fallback code. Patient OTP sign-in is available at `/patient/login` for phone numbers linked to an active patient record.
 
 ## Patient and doctor onboarding (Phase 06)
 
